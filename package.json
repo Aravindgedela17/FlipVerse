@@ -1,0 +1,10 @@
+{
+  "name": "foliopress-pdf-flipbook-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, ad-free, unwatermarked, and customizable client-side PDF Flipbook Maker",
+  "scripts": {
+    "start": "npx --yes http-server . -p 4173 -c-1",
+    "dev": "python3 -m http.server 4173"
+  }
+}

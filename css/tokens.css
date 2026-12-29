@@ -1,0 +1,143 @@
+/* ==========================================================================
+   FolioPress — Core Design System Tokens & Themes
+   Warm editorial studio palette with zero clutter and refined tactility.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand Accent (Customizable at runtime) */
+  --accent: #B84A32;
+  --accent-hover: #9C3A25;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 28%, transparent);
+  --accent-contrast: #FAF8F4;
+
+  /* Default Desk Theme: Linen Studio */
+  --desk-bg: #EBE6DD;
+  --desk-gradient: radial-gradient(ellipse at 50% 35%, #F5F1EA 0%, #E6E0D5 62%, #D7CFC2 100%);
+  --desk-grain-opacity: 0.032;
+
+  /* Chrome Surface (Light Frosted default) */
+  --chrome-bg: rgba(250, 248, 244, 0.86);
+  --chrome-bg-solid: #FAF8F4;
+  --chrome-elevated: #FFFFFF;
+  --chrome-hover: rgba(28, 27, 25, 0.055);
+  --chrome-active: rgba(28, 27, 25, 0.09);
+  --chrome-border: rgba(28, 27, 25, 0.11);
+  --chrome-border-strong: rgba(28, 27, 25, 0.19);
+  --text-primary: #1C1B19;
+  --text-secondary: #5B574F;
+  --text-tertiary: #847F75;
+  --dock-shadow: 0 10px 32px rgba(28, 24, 18, 0.12), 0 2px 8px rgba(28, 24, 18, 0.06);
+
+  /* Book Customization Variables */
+  --shadow-intensity: 0.65;
+  --spine-depth: 0.7;
+  --page-radius: 3px;
+  --flip-duration: 720ms;
+  --paper-texture-opacity: 0.04;
+
+  /* Layout Dimensions */
+  --topbar-height: 56px;
+  --drawer-width: 328px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-book: cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+/* Dark Chrome Mode (auto-applied on dark themes or user override) */
+[data-chrome="dark"] {
+  --chrome-bg: rgba(26, 25, 24, 0.86);
+  --chrome-bg-solid: #1E1D1B;
+  --chrome-elevated: #272523;
+  --chrome-hover: rgba(255, 250, 242, 0.08);
+  --chrome-active: rgba(255, 250, 242, 0.13);
+  --chrome-border: rgba(255, 250, 242, 0.12);
+  --chrome-border-strong: rgba(255, 250, 242, 0.22);
+  --text-primary: #F4F0E8;
+  --text-secondary: #B9B2A5;
+  --text-tertiary: #878075;
+  --dock-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--desk-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--chrome-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}

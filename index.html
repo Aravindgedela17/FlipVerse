@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-chrome="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLIPVERSE &amp;</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B84A32'/%3E%3Cpath d='M7 10.5A2.5 2.5 0 0 1 9.5 8H16v16H9.5A2.5 2.5 0 0 1 7 21.5v-11ZM25 10.5A2.5 2.5 0 0 0 22.5 8H16v16h6.5a2.5 2.5 0 0 0 2.5-2.5v-11Z' fill='none' stroke='%23FAF8F4' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Convert static PDF documents into interactive, customizable digital flipbooks with realistic page-turning effects, themes, zooming, offline HTML download, sharing, and website embedding. Completely free, ad-free, and unwatermarked." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/flipbook.css" />
+  <link rel="stylesheet" href="./css/studio.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Hidden File Inputs -->
+    <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
+    <input type="file" id="bgImageInput" accept="image/*" hidden />
+    <input type="file" id="brandLogoInput" accept="image/*" hidden />
+    <input type="file" id="presetJsonInput" accept="application/json,.json" hidden />
+
+    <!-- Top Studio Header -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
+              <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
+            </svg>
+          </div>
+          <h1 class="brand-name">FLIPVERSE</h1>
+        </div>
+        <div class="doc-title-wrap">
+          <input
+            type="text"
+            id="docTitleInput"
+            class="doc-title-input"
+            value="Form &amp; Light — Issue 04"
+            aria-label="Publication title"
+            title="Click to rename publication"
+          />
+          <span class="free-tag">Ad-Free &middot; No Watermark</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <button class="btn btn-outline btn-sm" id="btnOpenPdf" title="Upload PDF file (or drag anywhere)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Open PDF</span>
+        </button>
+
+        <button class="btn btn-ghost btn-sm" id="btnLibrary" title="Samples, PDF URL &amp; recent projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="6" height="16" rx="1" />
+            <rect x="11" y="4" width="6" height="16" rx="1" />
+            <path d="m19 5 2 14" />
+          </svg>
+          <span class="btn-label-hide-sm">Library</span>
+        </button>
+
+        <button class="btn btn-ghost btn-sm is-active" id="btnToggleCustomize" title="Customize animations, themes &amp; layout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <circle cx="9" cy="6" r="2" fill="currentColor" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <circle cx="15" cy="12" r="2" fill="currentColor" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+            <circle cx="11" cy="18" r="2" fill="currentColor" />
+          </svg>
+          <span class="btn-label-hide-sm">Customize</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-sm" id="btnOpenShare" title="Share link or generate embed code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span class="btn-label-hide-sm">Share &amp; Embed</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="btnOpenDownload" title="Download standalone flipbook HTML or PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal Preview Exit Button -->
+    <button class="btn btn-outline btn-sm exit-minimal-btn" id="btnExitMinimal">
+      Exit Preview
+    </button>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace">
+      <!-- Reading Desk Container -->
+      <section class="desk-container" aria-label="Interactive flipbook reader">
+        <div class="desk-viewport" id="deskViewport">
+          <!-- Optional user-owned brand corner badge -->
+          <div class="custom-brand-badge" id="customBrandBadge">
+            <img id="customBrandImg" alt="" hidden />
+            <span id="customBrandLabel"></span>
+          </div>
+
+          <!-- Flipbook Stage (injected by FlipbookEngine) -->
+          <div id="flipbookMount" style="width:100%;height:100%;padding:16px 0 78px;display:flex;align-items:center;justify-content:center;"></div>
+
+          <!-- Edge Prev/Next Navigation Buttons -->
+          <button class="stage-nav-btn stage-nav-prev" id="btnEdgePrev" aria-label="Previous spread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button class="stage-nav-btn stage-nav-next" id="btnEdgeNext" aria-label="Next spread">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <!-- Progress Loader Overlay -->
+          <div class="stage-loader" id="stageLoader" role="status" aria-live="polite">
+            <div class="loader-track">
+              <div class="loader-fill" id="loaderFill"></div>
+            </div>
+            <p class="loader-label" id="loaderLabel">Preparing publication...</p>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Reader Dock -->
+        <div class="reader-dock-wrap">
+          <div class="thumb-ribbon" id="thumbRibbon" aria-label="Page thumbnails"></div>
+
+          <div class="reader-dock" role="toolbar" aria-label="Reader controls">
+            <button class="icon-btn" id="btnFirst" title="First page (Home)" aria-label="First page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="11 17 6 12 11 7" />
+                <polyline points="18 17 13 12 18 7" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnPrev" title="Previous page (Left arrow)" aria-label="Previous page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div class="page-counter">
+              <input type="text" inputmode="numeric" id="pageJumpInput" class="page-jump-input" value="1" aria-label="Current page number" />
+              <span>/</span>
+              <span id="pageTotalLabel">8</span>
+            </div>
+
+            <div class="scrubber-wrap" title="Scrub through pages">
+              <input type="range" id="pageScrubber" class="scrubber-range" min="1" max="8" value="1" aria-label="Page scrubber" />
+            </div>
+
+            <button class="icon-btn" id="btnNext" title="Next page (Right arrow)" aria-label="Next page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnLast" title="Last page (End)" aria-label="Last page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="13 17 18 12 13 7" />
+                <polyline points="6 17 11 12 6 7" />
+              </svg>
+            </button>
+
+            <div class="dock-divider"></div>
+
+            <button class="icon-btn" id="btnZoomOut" title="Zoom out" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+            <button class="zoom-readout" id="btnZoomReset" title="Reset zoom (100%)">100%</button>
+            <button class="icon-btn" id="btnZoomIn" title="Zoom in" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="11" y1="8" x2="11" y2="14" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+
+            <div class="dock-divider"></div>
+
+            <button class="icon-btn" id="btnToggleThumbs" title="Toggle thumbnail strip" aria-label="Thumbnail strip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="13" width="5" height="6" rx="1" />
+                <rect x="9.5" y="13" width="5" height="6" rx="1" />
+                <rect x="16" y="13" width="5" height="6" rx="1" />
+                <line x1="3" y1="8" x2="21" y2="8" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnOpenOverview" title="Page grid overview &amp; rotate" aria-label="Page grid overview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnAutoFlip" title="Auto-flip slideshow" aria-label="Auto-flip slideshow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnSoundToggle" title="Paper flip sound" aria-label="Toggle paper flip sound">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btnFullscreen" title="Fullscreen reading mode" aria-label="Toggle fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide-Over Customization Drawer -->
+      <aside class="customizer-drawer is-open" id="customizerDrawer" aria-label="Customization studio">
+        <div class="drawer-inner">
+          <div class="drawer-header">
+            <h2>Customize Flipbook</h2>
+            <button class="icon-btn" id="btnCloseDrawer" aria-label="Close customization panel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="drawer-tabs" role="tablist">
+            <button class="drawer-tab is-active" data-drawer-tab="motion" role="tab">Motion</button>
+            <button class="drawer-tab" data-drawer-tab="layout" role="tab">Layout</button>
+            <button class="drawer-tab" data-drawer-tab="theme" role="tab">Theme</button>
+            <button class="drawer-tab" data-drawer-tab="brand" role="tab">Brand</button>
+          </div>
+
+          <div class="drawer-body">
+            <!-- Motion Tab -->
+            <div class="drawer-pane is-active" data-drawer-pane="motion">
+              <div class="control-group">
+                <span class="control-label">Page-Flip Animation</span>
+                <div class="anim-list" id="animationList"></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="flipSpeedRange">Turn Speed</label>
+                  <span class="control-value" id="flipSpeedVal">0.72s</span>
+                </div>
+                <input type="range" id="flipSpeedRange" class="studio-range" min="320" max="1400" step="40" value="720" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="autoFlipRange">Slideshow Interval</label>
+                  <span class="control-value" id="autoFlipVal">4s</span>
+                </div>
+                <input type="range" id="autoFlipRange" class="studio-range" min="2" max="10" step="1" value="4" />
+              </div>
+
+              <div class="drawer-divider"></div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Hardcover Binding</div>
+                  <div class="toggle-sub">Rigid cover boards &amp; glossy sheen</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="toggleHardcover" />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Paper Flip Sound</div>
+                  <div class="toggle-sub">Synthesized page-turn audio</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="toggleSound" />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Layout Tab -->
+            <div class="drawer-pane" data-drawer-pane="layout">
+              <div class="control-group">
+                <span class="control-label">Spread Layout</span>
+                <div class="segmented cols-3" id="spreadModeGroup">
+                  <button class="seg-btn is-active" data-spread="auto">Auto</button>
+                  <button class="seg-btn" data-spread="double">Spread</button>
+                  <button class="seg-btn" data-spread="single">Single</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Reading Direction</span>
+                <div class="segmented" id="directionGroup">
+                  <button class="seg-btn is-active" data-rtl="false">Left to Right</button>
+                  <button class="seg-btn" data-rtl="true">Right to Left</button>
+                </div>
+              </div>
+
+              <div class="drawer-divider"></div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Solo Front &amp; Back Cover</div>
+                  <div class="toggle-sub">Center cover like a closed book</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="toggleSoloCover" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Page Stack Thickness</div>
+                  <div class="toggle-sub">Show remaining pages on edges</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="toggleThickness" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Spine Crease Shading</div>
+                  <div class="toggle-sub">Natural center gutter depth</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="toggleSpine" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Subtle Paper Grain</div>
+                  <div class="toggle-sub">Tactile printed sheet finish</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="togglePaperTexture" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <div class="drawer-divider"></div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="shadowRange">Desk Shadow Depth</label>
+                  <span class="control-value" id="shadowVal">65%</span>
+                </div>
+                <input type="range" id="shadowRange" class="studio-range" min="0" max="1" step="0.05" value="0.65" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="spineRange">Gutter Shadow</label>
+                  <span class="control-value" id="spineVal">70%</span>
+                </div>
+                <input type="range" id="spineRange" class="studio-range" min="0" max="1" step="0.05" value="0.7" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="radiusRange">Page Corner Radius</label>
+                  <span class="control-value" id="radiusVal">3px</span>
+                </div>
+                <input type="range" id="radiusRange" class="studio-range" min="0" max="16" step="1" value="3" />
+              </div>
+            </div>
+
+            <!-- Theme Tab -->
+            <div class="drawer-pane" data-drawer-pane="theme">
+              <div class="control-group">
+                <span class="control-label">Desk Theme Presets</span>
+                <div class="theme-grid" id="themeGrid"></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="gradientSelect">Backdrop Gradient</label>
+                <select id="gradientSelect" class="select-input"></select>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Custom Solid Color or Photo</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <input type="color" id="customBgPicker" class="color-input-native" value="#EBE6DD" title="Custom background color" />
+                  <button class="btn btn-outline btn-sm" id="btnUploadBg" style="flex:1;">Upload Background</button>
+                  <button class="btn btn-ghost btn-sm" id="btnResetBg">Reset</button>
+                </div>
+              </div>
+
+              <div class="drawer-divider"></div>
+
+              <div class="control-group">
+                <span class="control-label">Accent Color</span>
+                <div class="swatch-row" id="accentSwatches"></div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Toolbar Appearance</span>
+                <div class="segmented cols-3" id="chromeModeGroup">
+                  <button class="seg-btn is-active" data-chrome="auto">Auto</button>
+                  <button class="seg-btn" data-chrome="light">Light</button>
+                  <button class="seg-btn" data-chrome="dark">Dark</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brand & Metadata Tab -->
+            <div class="drawer-pane" data-drawer-pane="brand">
+              <div class="info-callout">
+                <strong>Zero forced branding.</strong> FolioPress never adds ads or watermarks. Optionally add your own studio name or logo below.
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="brandTextInput">Your Label / Publisher Name</label>
+                <input type="text" id="brandTextInput" class="text-input" placeholder="e.g., Studio North" />
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Your Corner Logo (Optional)</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-outline btn-sm" id="btnUploadLogo" style="flex:1;">Upload Logo Image</button>
+                  <button class="btn btn-ghost btn-sm" id="btnClearLogo">Remove</button>
+                </div>
+              </div>
+
+              <div class="drawer-divider"></div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-text">Minimal Reader Preview</div>
+                  <div class="toggle-sub">Hide top bar (embed preview)</div>
+                </div>
+                <span class="switch">
+                  <input type="checkbox" id="toggleMinimalPreview" />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+
+              <div class="drawer-divider"></div>
+
+              <div class="control-group">
+                <span class="control-label">Style Presets</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-outline btn-sm" id="btnExportPreset" style="flex:1;">Save Preset</button>
+                  <button class="btn btn-outline btn-sm" id="btnImportPreset" style="flex:1;">Load Preset</button>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="btnResetDefaults" style="align-self:flex-start;">Reset All Customizations</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Full-Window Drag & Drop PDF Overlay -->
+    <div class="drop-overlay" id="dropOverlay">
+      <div class="drop-card">
+        <h3>Drop your PDF here</h3>
+        <p>Converts instantly in your browser &mdash; private, free, and never uploaded to any server.</p>
+      </div>
+    </div>
+
+    <!-- Library & Upload Modal -->
+    <div class="modal-backdrop" id="libraryModal" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+      <div class="modal modal-wide">
+        <div class="modal-header">
+          <h2 id="libraryModalTitle">Open PDF or Sample Publication</h2>
+          <button class="icon-btn" data-close-modal="libraryModal" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="upload-zone" id="modalUploadZone">
+            <div class="upload-zone-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3>Choose a PDF from your device</h3>
+            <p>100% client-side processing &middot; No file limits, no account, no ads</p>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="pdfUrlInput">Or load a public PDF URL</label>
+            <div class="url-loader-row">
+              <input type="url" id="pdfUrlInput" class="text-input" placeholder="https://example.com/magazine.pdf" />
+              <button class="btn btn-outline" id="btnLoadPdfUrl">Load URL</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Instant Sample Publications</span>
+            <div class="sample-grid" id="sampleGrid"></div>
+          </div>
+
+          <div class="control-group" id="recentSection" hidden>
+            <span class="control-label">Saved on This Device (IndexedDB)</span>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Grid Overview Modal -->
+    <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewModalTitle">
+      <div class="modal modal-wide">
+        <div class="modal-header">
+          <h2 id="overviewModalTitle">Page Overview &amp; Rotation</h2>
+          <button class="icon-btn" data-close-modal="overviewModal" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="overview-grid" id="overviewGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Share, Embed & Download Modal -->
+    <div class="modal-backdrop" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="publishModalTitle">Publish, Share &amp; Download</h2>
+          <button class="icon-btn" data-close-modal="publishModal" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-tabs" role="tablist">
+          <button class="modal-tab is-active" data-pub-tab="download" role="tab">Download</button>
+          <button class="modal-tab" data-pub-tab="share" role="tab">Share Link</button>
+          <button class="modal-tab" data-pub-tab="embed" role="tab">Embed Code</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Download Tab -->
+          <div class="modal-pane is-active" data-pub-pane="download">
+            <div class="export-grid">
+              <div class="export-card">
+                <div>
+                  <h4>Standalone HTML Flipbook</h4>
+                  <p>One self-contained file with all pages, chosen animation, theme &amp; controls embedded. Opens offline anywhere &mdash; zero ads, zero watermark.</p>
+                </div>
+                <button class="btn btn-primary" id="btnDownloadHtml">Download .html Flipbook</button>
+              </div>
+
+              <div class="export-card">
+                <div>
+                  <h4>Download as PDF</h4>
+                  <p id="pdfDownloadDesc">Export your current publication (including any page rotations) as a clean, unwatermarked PDF document.</p>
+                </div>
+                <button class="btn btn-outline" id="btnDownloadPdf">Download .pdf File</button>
+              </div>
+
+              <div class="export-card">
+                <div>
+                  <h4>Print Publication</h4>
+                  <p>Opens a clean print-formatted layout with one crisp page per sheet and zero toolbar chrome.</p>
+                </div>
+                <button class="btn btn-outline" id="btnPrintBook">Print Flipbook</button>
+              </div>
+
+              <div class="export-card">
+                <div>
+                  <h4>Style Preset (.json)</h4>
+                  <p>Export your custom theme, animation mode, shadow depth, and layout settings to reuse across future PDFs.</p>
+                </div>
+                <button class="btn btn-outline" id="btnDownloadPresetModal">Save Preset JSON</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share Link Tab -->
+          <div class="modal-pane" data-pub-pane="share">
+            <div class="info-callout" id="shareStatusNote">
+              Your theme, animation, layout, and starting page are encoded directly into the link below.
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="shareStartPage">Starting Page</label>
+              <input type="number" id="shareStartPage" class="text-input" min="1" value="1" />
+            </div>
+
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-text">Clean Reader Mode</div>
+                <div class="toggle-sub">Open link without studio editor bar</div>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="shareMinimalToggle" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <div class="control-group">
+              <label class="control-label" for="shareUrlOutput">Shareable URL</label>
+              <textarea id="shareUrlOutput" class="textarea-input" readonly style="min-height:80px;"></textarea>
+              <div class="code-copy-bar">
+                <button class="btn btn-outline btn-sm" id="btnOpenSharePreview">Preview Link</button>
+                <button class="btn btn-primary btn-sm" id="btnCopyShareUrl">Copy Share Link</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embed Tab -->
+          <div class="modal-pane" data-pub-pane="embed">
+            <div class="embed-options-grid">
+              <div class="control-group">
+                <label class="control-label" for="embedRatio">Aspect Ratio</label>
+                <select id="embedRatio" class="select-input">
+                  <option value="16 / 10">16:10 (Standard)</option>
+                  <option value="16 / 9">16:9 (Widescreen)</option>
+                  <option value="4 / 3">4:3 (Classic)</option>
+                  <option value="1 / 1">1:1 (Square)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="embedWidth">Fixed Width</label>
+                <input type="text" id="embedWidth" class="text-input" value="100%" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="embedHeight">Fixed Height</label>
+                <input type="text" id="embedHeight" class="text-input" value="620px" />
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <div>
+                <div class="toggle-text">Responsive Embed Wrapper</div>
+                <div class="toggle-sub">Fluidly scales inside blogs, WordPress &amp; docs</div>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="embedResponsiveToggle" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <div class="control-group">
+              <label class="control-label" for="embedCodeOutput">HTML Embed Snippet</label>
+              <textarea id="embedCodeOutput" class="textarea-input" readonly></textarea>
+              <div class="code-copy-bar">
+                <span style="font-size:12px;color:var(--text-tertiary);">Paste into any website HTML block</span>
+                <button class="btn btn-primary btn-sm" id="btnCopyEmbed">Copy Embed Code</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
