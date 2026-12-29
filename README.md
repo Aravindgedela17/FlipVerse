@@ -1,4 +1,4 @@
-# FolioPress — Free & Customizable PDF Flipbook Maker
+# FlipVerse — Free & Customizable PDF Flipbook Maker
 
 A free, ad-free, watermark-free, client-side **PDF Flipbook Maker** that transforms static PDF documents into interactive digital magazines, catalogs, brochures, restaurant menus, reports, and e-books with realistic page-turning effects.
 
@@ -37,6 +37,6 @@ Then open `http://localhost:4173`.
 To run in local VS code : 
 py -m http.server 4173
 
-paste on CHROME :
+paste on chrome :
 http://localhost:4173
   
